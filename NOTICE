@@ -23,7 +23,20 @@ original author. Please report problems with the port to this repository,
 not to the upstream project.
 
 Create Fly and Farmer's Delight Refabricated are separate projects with their
-own licences; none of their code or assets are redistributed here.
+own licences; none of their code or assets are redistributed here, apart from
+the parts of their art in the mod icon (see Icon below).
+
+Icon
+----
+The mod icon (assets/farmerscreate/icon.png) shows Create's deployer chopping
+a cabbage on Farmer's Delight's cutting board. The deployer is rendered from
+Create Fly's own deployer and shaft models and textures, which are the Create
+team's art and stay under Create's terms: All Rights Reserved by The Create
+Team / The Creators of Create (Create's licence, shipped in Create Fly as
+licenses/Create-LICENSE), not under the GNU Affero General Public License
+below. The cutting board, the iron knife and the cabbage are rendered from
+Farmer's Delight Refabricated's own models and textures, which stay under
+Farmer's Delight's MIT License (Copyright (c) 2020 vectorwing).
 
 Licence
 -------
