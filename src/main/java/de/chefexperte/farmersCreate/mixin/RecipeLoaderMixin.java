@@ -47,12 +47,16 @@ public class RecipeLoaderMixin {
         } else if (recipe instanceof CookingPotRecipe cookingRecipe) {
             var ingredients = new ArrayList<>(SizedIngredient.of(cookingRecipe.input()));
             var result = cookingRecipe.result();
+            int foods = ingredients.size();
             if (FarmersCreateConfig.get().requireContainer) {
                 farmerscreate$servingContainer(cookingRecipe).ifPresent(
                         container -> ingredients.add(new SizedIngredient(Ingredient.of(HolderSet.direct(container)), result.count())));
             }
             var output = List.of(new ProcessingOutput(result.item(), result.count(), result.components(), 1));
             var mixingRecipe = new MixingRecipe(cookingRecipe.getCookTime(), output, List.of(), HeatCondition.HEATED, new ArrayList<>(), ingredients);
+            if (foods >= 3 && ingredients.size() > foods) {
+                GeneratedRecipes.addServedMeal(mixingRecipe);
+            }
             RecipeLoader.addRecipe(Identifier.fromNamespaceAndPath(FarmersCreate.MOD_ID, "cooking/" + source.getNamespace() + "/" + source.getPath()), mixingRecipe);
         }
     }
