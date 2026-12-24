@@ -70,12 +70,16 @@ public class RecipeManagerMixin {
             var ingredients = new ArrayList<>(SizedIngredient.of(cookingRecipe.input()));
             var time = cookingRecipe.getCookTime();
             var result = cookingRecipe.result();
+            int foods = ingredients.size();
             if (config.requireContainer) {
                 farmerscreate$servingContainer(cookingRecipe).ifPresent(
                         container -> ingredients.add(new SizedIngredient(Ingredient.of(HolderSet.direct(container)), result.count())));
             }
             var output = List.of(new ProcessingOutput(result.item(), result.count(), result.components(), 1));
             var mixingRecipe = new MixingRecipe(time, output, List.of(), HeatCondition.HEATED, new ArrayList<>(), ingredients);
+            if (foods >= 3 && ingredients.size() > foods) {
+                GeneratedRecipes.addServedMeal(mixingRecipe);
+            }
             var namespace = cookingRecipeHolder.id().identifier().getNamespace();
             var path = cookingRecipeHolder.id().identifier().getPath();
             var newId = Identifier.fromNamespaceAndPath(FarmersCreate.MOD_ID, "cooking/" + namespace + "/" + path);
